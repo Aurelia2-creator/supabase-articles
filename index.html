@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mój Portal Artykułów</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+
+    <div class="max-w-3xl mx-auto">
+        <h1 class="text-4xl font-extrabold text-center text-gray-800 mb-8">Portal Artykułów</h1>
+
+        <div class="mb-6 flex justify-end items-center gap-2">
+            <label for="sortSelect" class="font-medium text-gray-700">Sortuj:</label>
+            <select id="sortSelect" class="bg-white border border-gray-300 rounded px-3 py-1.5 shadow-sm text-sm">
+                <option value="created_at.asc">po dacie rosnąco</option>
+                <option value="created_at.desc" selected>po dacie malejąco</option>
+                <option value="title.asc">po nazwie alfabetycznie</option>
+            </select>
+        </div>
+
+        <div id="articlesList" class="space-y-6 mb-12">
+            </div>
+
+        <div class="border-t border-gray-300 pt-8"></div>
+
+        <div class="bg-white p-6 rounded-xl shadow-md">
+            <h2 class="text-2xl font-bold mb-4 text-gray-800">Dodaj nowy artykuł</h2>
+            <form id="addArticleForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700">Tytuł *</label>
+                    <input type="text" id="title" required class="w-full border border-gray-300 p-2 rounded-md mt-1 focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700">Podtytuł</label>
+                    <input type="text" id="subtitle" class="w-full border border-gray-300 p-2 rounded-md mt-1 focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700">Autor *</label>
+                    <input type="text" id="author" required class="w-full border border-gray-300 p-2 rounded-md mt-1 focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700">Własna data utworzenia (opcjonalnie)</label>
+                    <input type="datetime-local" id="created_at" class="w-full border border-gray-300 p-2 rounded-md mt-1 focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700">Treść artykułu *</label>
+                    <textarea id="content" required rows="5" class="w-full border border-gray-300 p-2 rounded-md mt-1 focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white font-bold py-2.5 px-4 rounded-md hover:bg-blue-700 transition duration-200 shadow">
+                    Opublikuj artykuł
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
